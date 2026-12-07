@@ -330,7 +330,7 @@ document.addEventListener("play", function (e) {
   document.querySelectorAll("audio").forEach(function (a) { if (a !== e.target) a.pause(); });
 }, true);
 // いいね: 数は Firebase（Firestore）に保存。同じブラウザからは1曲1回まで
-var FIREBASE_PROJECT_ID = "";
+var FIREBASE_PROJECT_ID = "eringi-likes";
 if (FIREBASE_PROJECT_ID) {
   (function () {
     var base = "https://firestore.googleapis.com/v1/projects/" + FIREBASE_PROJECT_ID + "/databases/(default)/documents";
