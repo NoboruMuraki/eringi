@@ -141,6 +141,16 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 
 .song h3 { margin: 0; font-size: 17px; min-width: 0; }
 .song .len { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
 .song audio { grid-column: 1 / -1; width: 100%; height: 40px; margin-top: 6px; }
+.song { grid-template-columns: 2.2em 1fr auto auto; }
+.like {
+  font: inherit; font-size: 14px; color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.like .heart { color: var(--muted); }
+.like.liked { border-color: var(--bulb); color: var(--bulb); cursor: default; }
+.like.liked .heart { color: var(--bulb); }
+.like:disabled:not(.liked) { opacity: .5; }
 
 /* members */
 .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 20px; }
@@ -213,16 +223,16 @@ footer .wrap { display: grid; gap: 8px; }
       <p class="eyebrow">SONGS</p>
       <h2>楽曲</h2>
       <ol class="setlist">
-        <li class="song"><h3>二人の歌</h3><span class="len">6:51</span><audio controls preload="none" src="audio/song01.m4a"></audio></li>
-        <li class="song"><h3>この星に生まれて</h3><span class="len">4:45</span><audio controls preload="none" src="audio/song02.m4a"></audio></li>
-        <li class="song"><h3>旅する人</h3><span class="len">5:09</span><audio controls preload="none" src="audio/song03.m4a"></audio></li>
-        <li class="song"><h3>都会の喧騒</h3><span class="len">4:21</span><audio controls preload="none" src="audio/song04.m4a"></audio></li>
-        <li class="song"><h3>たどり着いたこの場所で</h3><span class="len">4:13</span><audio controls preload="none" src="audio/song05.m4a"></audio></li>
-        <li class="song"><h3>愛を未来を</h3><span class="len">4:45</span><audio controls preload="none" src="audio/song06.m4a"></audio></li>
-        <li class="song"><h3>希望の歌</h3><span class="len">3:22</span><audio controls preload="none" src="audio/song07.m4a"></audio></li>
-        <li class="song"><h3>いまここにいる理由</h3><span class="len">5:12</span><audio controls preload="none" src="audio/song08.m4a"></audio></li>
-        <li class="song"><h3>この闇を抜けるんだ</h3><span class="len">5:06</span><audio controls preload="none" src="audio/song09.m4a"></audio></li>
-        <li class="song"><h3>今を生きてこその未来</h3><span class="len">5:24</span><audio controls preload="none" src="audio/song10.m4a"></audio></li>
+        <li class="song"><h3>二人の歌</h3><span class="len">6:51</span><button class="like" type="button" data-song="song01" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song01.m4a"></audio></li>
+        <li class="song"><h3>この星に生まれて</h3><span class="len">4:45</span><button class="like" type="button" data-song="song02" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song02.m4a"></audio></li>
+        <li class="song"><h3>旅する人</h3><span class="len">5:09</span><button class="like" type="button" data-song="song03" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song03.m4a"></audio></li>
+        <li class="song"><h3>都会の喧騒</h3><span class="len">4:21</span><button class="like" type="button" data-song="song04" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song04.m4a"></audio></li>
+        <li class="song"><h3>たどり着いたこの場所で</h3><span class="len">4:13</span><button class="like" type="button" data-song="song05" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song05.m4a"></audio></li>
+        <li class="song"><h3>愛を未来を</h3><span class="len">4:45</span><button class="like" type="button" data-song="song06" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song06.m4a"></audio></li>
+        <li class="song"><h3>希望の歌</h3><span class="len">3:22</span><button class="like" type="button" data-song="song07" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song07.m4a"></audio></li>
+        <li class="song"><h3>いまここにいる理由</h3><span class="len">5:12</span><button class="like" type="button" data-song="song08" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song08.m4a"></audio></li>
+        <li class="song"><h3>この闇を抜けるんだ</h3><span class="len">5:06</span><button class="like" type="button" data-song="song09" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song09.m4a"></audio></li>
+        <li class="song"><h3>今を生きてこその未来</h3><span class="len">5:24</span><button class="like" type="button" data-song="song10" hidden aria-label="いいね"><span class="heart">♡</span><span class="count">–</span></button><audio controls preload="none" src="audio/song10.m4a"></audio></li>
       </ol>
       <p class="note">スタジオでの録音です。▶ を押すと再生します。</p>
     </div>
@@ -319,6 +329,59 @@ if (document.body.dataset.embed === "yes") {
 document.addEventListener("play", function (e) {
   document.querySelectorAll("audio").forEach(function (a) { if (a !== e.target) a.pause(); });
 }, true);
+// いいね: 数は Firebase（Firestore）に保存。同じブラウザからは1曲1回まで
+var FIREBASE_PROJECT_ID = "";
+if (FIREBASE_PROJECT_ID) {
+  (function () {
+    var base = "https://firestore.googleapis.com/v1/projects/" + FIREBASE_PROJECT_ID + "/databases/(default)/documents";
+    var buttons = document.querySelectorAll(".like");
+    function done(id) { try { return localStorage.getItem("eringi-like-" + id) === "1"; } catch (e) { return false; } }
+    function show(btn, n) {
+      btn.querySelector(".count").textContent = n;
+      if (done(btn.dataset.song)) {
+        btn.classList.add("liked");
+        btn.querySelector(".heart").textContent = "♥";
+        btn.setAttribute("aria-pressed", "true");
+      }
+    }
+    buttons.forEach(function (b) { b.hidden = false; show(b, 0); });
+    fetch(base + "/likes?pageSize=100")
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (data) {
+        (data.documents || []).forEach(function (d) {
+          var id = d.name.split("/").pop();
+          var b = document.querySelector('.like[data-song="' + id + '"]');
+          if (b && d.fields && d.fields.count) show(b, Number(d.fields.count.integerValue || 0));
+        });
+      })
+      .catch(function () {});
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.dataset.song;
+        if (done(id) || b.disabled) return;
+        b.disabled = true;
+        var doc = base.replace("https://firestore.googleapis.com/v1/", "") + "/likes/" + id;
+        fetch(base + ":commit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ writes: [{
+            update: { name: doc, fields: {} },
+            updateMask: { fieldPaths: [] },
+            updateTransforms: [{ fieldPath: "count", increment: { integerValue: "1" } }]
+          }] })
+        })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+          .then(function (res) {
+            try { localStorage.setItem("eringi-like-" + id, "1"); } catch (e) {}
+            var t = res.writeResults && res.writeResults[0].transformResults;
+            var n = t ? Number(t[0].integerValue) : Number(b.querySelector(".count").textContent) + 1;
+            show(b, n);
+          })
+          .catch(function () { b.disabled = false; });
+      });
+    });
+  })();
+}
 </script>
 </body>
 </html>
